@@ -120,3 +120,4 @@ Then type `/mcp` in Claude Code. You should see `gmail-calendar ✔ 6 tools`.
 - Drafts only: the agent prepares, a human sends.
 - Secrets never enter the repo (`GOOGLE_PRIVATE_DIR` + `.gitignore`).
 - All times use Asia/Jerusalem.
+Reviewed and tested by Yoav Haramaty
