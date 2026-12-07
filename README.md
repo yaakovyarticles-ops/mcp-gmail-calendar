@@ -44,7 +44,7 @@ at 11:23 (output of `claude -p`, recipient address replaced with `<me>`):
 *(Other mailbox and calendar items are blanked out for privacy. The Gmail and
 Calendar screenshots are from the first run at 11:06, made with
 [test_client.py](test_client.py); the Claude Code run at 11:23 created a second
-draft and event the same way, at 15:23.)*
+draft and event the same way, at 15:23, which were then removed to avoid duplicates.)*
 
 ### Protocol-level test
 
