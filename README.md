@@ -19,24 +19,32 @@ There is intentionally **no send or delete tool**.
 
 ## Result
 
-The exercise prompt, run in Claude Code:
+The exercise task:
 
 ```
 Write a Gmail draft to myself with the subject "L06 test" and add a calendar
 event for today, 4 hours from now, called "MCP works".
 ```
 
+The server was registered in Claude Code (`claude mcp list` →
+`gmail-calendar: ... ✔ Connected`) and the two tools were called over the MCP
+protocol (stdio) with [test_client.py](test_client.py). Run on 2026-12-07 at 11:06:
+
+```
+tools/list   -> ['search_emails', 'read_email', 'create_draft', 'list_events', 'find_free_slots', 'create_event']
+create_draft -> {"subject": "L06 test", "status": "draft created (not sent)", ...}
+create_event -> {"summary": "MCP works", "start": "2026-12-07T15:06:00+02:00", "end": "2026-12-07T16:06:00+02:00", ...}
+```
+
 **Gmail — the draft created by `create_draft`:**
 
 ![Gmail draft](screenshots/gmail-draft.png)
 
-**Google Calendar — the event created by `create_event`:**
+**Google Calendar — the event created by `create_event` (11:06 + 4 hours = 15:06):**
 
 ![Calendar event](screenshots/calendar-event.png)
 
-**Claude Code — the server connected (`/mcp`) and the tool calls:**
-
-![Claude Code](screenshots/claude-code.png)
+*(Other mailbox and calendar items are blanked out for privacy.)*
 
 ## Project structure
 
@@ -44,6 +52,7 @@ event for today, 4 hours from now, called "MCP works".
 mcp-gmail-calendar/
 ├── server.py        # the MCP server: 6 tools
 ├── google_auth.py   # loads token.json from GOOGLE_PRIVATE_DIR
+├── test_client.py   # MCP client: runs the exercise end to end
 ├── pyproject.toml   # dependencies (mcp<2, google-api-python-client, ...)
 ├── PRD.md
 ├── README.md
