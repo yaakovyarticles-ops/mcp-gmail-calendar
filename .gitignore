@@ -1,0 +1,13 @@
+# Secrets - never commit
+token.json
+client_secret*.json
+credentials*.json
+.env
+
+# Python / uv
+__pycache__/
+*.pyc
+.venv/
+
+# macOS
+.DS_Store

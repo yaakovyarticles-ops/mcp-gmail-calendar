@@ -1,0 +1,11 @@
+[project]
+name = "mcp-gmail-calendar"
+version = "0.1.0"
+description = "MCP server (gmail-calendar) exposing Gmail draft and Google Calendar tools"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp[cli]>=1.2.0,<2",
+    "google-api-python-client>=2.0",
+    "google-auth-oauthlib>=1.0",
+    "google-auth-httplib2>=0.2",
+]
