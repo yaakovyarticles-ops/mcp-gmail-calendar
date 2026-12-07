@@ -26,25 +26,36 @@ Write a Gmail draft to myself with the subject "L06 test" and add a calendar
 event for today, 4 hours from now, called "MCP works".
 ```
 
-The server was registered in Claude Code (`claude mcp list` →
-`gmail-calendar: ... ✔ Connected`) and the two tools were called over the MCP
-protocol (stdio) with [test_client.py](test_client.py). Run on 2026-12-07 at 11:06:
+**Claude Code — the agent chose the tools itself.** The server is registered
+(`claude mcp list` → `✔ Connected`); given the prompt in plain English, Claude Code
+picked `create_draft` and `create_event` from the server's menu. Run on 2026-12-07
+at 11:23 (output of `claude -p`, recipient address replaced with `<me>`):
+
+![Claude Code run](screenshots/claude-code.png)
+
+**Gmail — the "L06 test" draft:**
+
+![Gmail draft](screenshots/gmail-draft.png)
+
+**Google Calendar — the "MCP works" event, 4 hours after the run:**
+
+![Calendar event](screenshots/calendar-event.png)
+
+*(Other mailbox and calendar items are blanked out for privacy. The Gmail and
+Calendar screenshots are from the first run at 11:06, made with
+[test_client.py](test_client.py); the Claude Code run at 11:23 created a second
+draft and event the same way, at 15:23.)*
+
+### Protocol-level test
+
+[test_client.py](test_client.py) starts the server over stdio exactly like an agent
+does and calls the tools directly — useful to check the server without a model:
 
 ```
 tools/list   -> ['search_emails', 'read_email', 'create_draft', 'list_events', 'find_free_slots', 'create_event']
 create_draft -> {"subject": "L06 test", "status": "draft created (not sent)", ...}
 create_event -> {"summary": "MCP works", "start": "2026-12-07T15:06:00+02:00", "end": "2026-12-07T16:06:00+02:00", ...}
 ```
-
-**Gmail — the draft created by `create_draft`:**
-
-![Gmail draft](screenshots/gmail-draft.png)
-
-**Google Calendar — the event created by `create_event` (11:06 + 4 hours = 15:06):**
-
-![Calendar event](screenshots/calendar-event.png)
-
-*(Other mailbox and calendar items are blanked out for privacy.)*
 
 ## Project structure
 
